@@ -1,0 +1,9 @@
+{
+  "name": "pixel-joy-adventure",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "preview": "npx serve www", "sync": "npx cap sync android" },
+  "engines": { "node": ">=24" },
+  "dependencies": { "@capacitor/android": "^9.2.1", "@capacitor/app": "^9.0.3", "@capacitor/core": "^9.2.1" },
+  "devDependencies": { "@capacitor/cli": "^9.2.1" }
+}
