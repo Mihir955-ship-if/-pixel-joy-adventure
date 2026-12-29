@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#7ec8f2">
+<title>Pixel Joy Adventure</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  [hidden]{display:none!important}
+  html,body{height:100%;overflow:hidden;background:#2d3561;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#2d3561}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none}
+  canvas{image-rendering:pixelated;background:#aee2ff;display:block}
+  #hud{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;align-items:flex-start;pointer-events:none;font-weight:800}
+  #stats{background:#fffc;border-radius:12px;padding:4px 10px;font-size:14px}
+  .icons{display:flex;gap:6px;pointer-events:auto}
+  button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:10px 18px;background:#ffd166;color:#2d3561;box-shadow:0 4px 0 #c9962f;cursor:pointer;touch-action:none}
+  button:active,button.down{transform:translateY(3px);box-shadow:0 1px 0 #c9962f}
+  button:disabled{background:#cfd3e6;box-shadow:0 4px 0 #a5a9c0}
+  .icons button{width:42px;height:42px;padding:0;font-size:18px}
+  #controls{display:flex;justify-content:space-between;padding:8px 16px 14px;touch-action:none}
+  #controls button{width:72px;height:64px;font-size:28px;background:#fff;box-shadow:0 4px 0 #9aa0c8}
+  #controls div{display:flex;gap:14px}
+  #controls #btnJump{width:110px;background:#ff8fab;box-shadow:0 4px 0 #c4587a}
+  #overlay{position:absolute;inset:0;background:#2d356199;display:flex;overflow:auto;padding:8px;z-index:5}
+  .card{margin:auto;background:#fff8e7;border-radius:20px;padding:14px 18px;text-align:center;width:min(380px,100%);display:flex;flex-direction:column;gap:10px}
+  .card h1{font-size:24px;color:#e5547a}
+  .card p{font-size:14px}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .levels button{padding:8px 0;line-height:1.2}
+  .levels small{display:block;font-size:10px}
+  .ad-slot{position:relative;width:100%;overflow:hidden;flex:none}
+  .ad-fallback{height:100%;display:flex;align-items:center;justify-content:center;background:#e8ecff;border-radius:8px;font-size:12px;color:#7a80ad}
+  #banner{align-self:center}
+  /* Social Bar যা body/html-এ যোগ করে, খেলার সময় তা লুকানো থাকে */
+  body.playing>*:not(#app):not(script),html:has(body.playing)>*:not(head):not(body){display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="320" height="180"></canvas>
+    <div id="hud" hidden>
+      <div id="stats"></div>
+      <div class="icons">
+        <button id="btnMute" aria-label="শব্দ">🔊</button>
+        <button id="btnPause" aria-label="বিরতি">⏸</button>
+      </div>
+    </div>
+    <div id="overlay"></div>
+  </div>
+  <div id="controls" hidden>
+    <div><button id="btnLeft" aria-label="বামে">◀</button><button id="btnRight" aria-label="ডানে">▶</button></div>
+    <button id="btnJump" aria-label="লাফ">⤒</button>
+  </div>
+  <div id="banner" class="ad-slot" hidden></div>
+</div>
+<script src="adsConfig.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
