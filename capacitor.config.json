@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.pixeljoy",
+  "appName": "Pixel Joy Adventure",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
